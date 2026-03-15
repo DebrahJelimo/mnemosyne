@@ -74,7 +74,7 @@ export default function MemoryLogPage() {
   return (
     <>
       {/* Hero */}
-      <section className="flex min-h-[70vh] items-center bg-forest pt-24">
+      <section className="flex min-h-[70vh] items-center bg-pebble pt-24">
         <motion.div
           initial="hidden"
           animate="visible"
@@ -235,7 +235,7 @@ export default function MemoryLogPage() {
       </section>
 
       {/* CTA */}
-      <section className="bg-forest py-24 md:py-32">
+      <section className="bg-stone py-24 md:py-32">
         <motion.div
           initial="hidden"
           whileInView="visible"

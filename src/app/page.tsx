@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, Droplets, Sparkles, Wind, Circle } from "lucide-react";
+import Carousel from "@/components/Carousel";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -53,7 +54,7 @@ const featuredCollections = [
     title: "Episodic",
     inspiredBy: "The moments that changed you",
     feelsLike: "Grounding & reflective",
-    color: "bg-forest",
+    color: "bg-pebble",
   },
   {
     title: "Semantic",
@@ -79,66 +80,86 @@ export default function Home() {
   return (
     <>
       {/* ============ HERO ============ */}
-      <section className="relative flex min-h-screen items-center justify-center overflow-hidden bg-forest">
-        {/* Textured overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-forest via-forest/90 to-forest-light/60" />
+      <section className="relative flex min-h-screen items-center justify-center overflow-hidden pt-20">
+        {/* Carousel background */}
+        <div className="absolute inset-0">
+          <Carousel
+            images={[
+              "/images/image-034.png",
+              "/images/image-035.png",
+              "/images/image-036.png",
+              "/images/image-039.png",
+              "/images/image-040.png",
+              "/images/image-041.png",
+            ]}
+            alt="MNEMOSYNE"
+            interval={2000}
+            className="!aspect-auto !min-h-screen !h-full w-full"
+          />
+          {/* Dark overlay for text readability */}
+          <div className="absolute inset-0 bg-black/60" />
+        </div>
 
         <motion.div
           initial="hidden"
           animate="visible"
           variants={stagger}
-          className="relative z-10 mx-auto max-w-4xl px-6 text-center"
+          className="relative z-10 mx-auto max-w-4xl px-6 py-12 text-center"
         >
-          <motion.p
-            variants={fadeUp}
-            className="text-xs uppercase tracking-[0.3em] text-spring-light/70"
-          >
-            Neuroscience meets ancient wisdom
-          </motion.p>
-
-          <motion.h1
-            variants={fadeUp}
-            className="mt-6 font-serif text-5xl leading-tight text-cream md:text-7xl lg:text-8xl"
-          >
-            Your memories
-            <br />
-            <em className="text-spring-light">deserve</em>
-            <br />a fragrance
-          </motion.h1>
-
-          <motion.p
-            variants={fadeUp}
-            className="mx-auto mt-8 max-w-lg text-lg leading-relaxed text-cream/60"
-          >
-            The first luxury fragrance house that treats scent as a wellness
-            tool. Every ritual tells a story. Every layer has a purpose.
-          </motion.p>
-
-          <motion.div variants={fadeUp} className="mt-10 flex items-center justify-center gap-6">
-            <Link
-              href="/collections"
-              className="inline-flex items-center gap-2 bg-cream px-8 py-3.5 text-sm uppercase tracking-[0.15em] text-forest transition-all hover:bg-cream/90"
+          {/* Light backdrop for black text readability — constrained so it doesn't overlap navbar */}
+          <div className="absolute inset-0 -z-10 -mx-6 -mb-6 -mt-2 rounded-lg bg-cream/90 backdrop-blur-sm" />
+          <div className="relative">
+            <motion.p
+              variants={fadeUp}
+              className="text-xs uppercase tracking-[0.3em] text-earth"
             >
-              Explore Collections
-              <ArrowRight size={16} />
-            </Link>
-            <Link
-              href="/ritual"
-              className="text-sm uppercase tracking-[0.15em] text-cream/60 transition-colors hover:text-cream"
+              Neuroscience meets ancient wisdom
+            </motion.p>
+
+            <motion.h1
+              variants={fadeUp}
+              className="mt-6 font-serif text-5xl leading-tight text-earth md:text-7xl lg:text-8xl"
             >
-              The Ritual
-            </Link>
-          </motion.div>
+              Your memories
+              <br />
+              <em className="text-forest">deserve</em>
+              <br />a fragrance
+            </motion.h1>
+
+            <motion.p
+              variants={fadeUp}
+              className="mx-auto mt-8 max-w-lg text-lg leading-relaxed text-earth/90"
+            >
+              The first luxury fragrance house that treats scent as a wellness
+              tool. Every ritual tells a story. Every layer has a purpose.
+            </motion.p>
+
+            <motion.div variants={fadeUp} className="mt-10 flex items-center justify-center gap-6">
+              <Link
+                href="/collections"
+                className="inline-flex items-center gap-2 bg-earth px-8 py-3.5 text-sm uppercase tracking-[0.15em] text-cream transition-all hover:bg-earth/90"
+              >
+                Explore Collections
+                <ArrowRight size={16} />
+              </Link>
+              <Link
+                href="/ritual"
+                className="text-sm uppercase tracking-[0.15em] text-earth transition-colors hover:text-forest"
+              >
+                The Ritual
+              </Link>
+            </motion.div>
+          </div>
         </motion.div>
 
         {/* Scroll indicator */}
         <motion.div
           animate={{ y: [0, 8, 0] }}
           transition={{ repeat: Infinity, duration: 2 }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2"
+          className="absolute bottom-10 left-1/2 z-20 -translate-x-1/2"
         >
-          <div className="h-10 w-6 rounded-full border border-cream/30 p-1">
-            <div className="h-2 w-full rounded-full bg-cream/40" />
+          <div className="h-10 w-6 rounded-full border border-earth/40 p-1">
+            <div className="h-2 w-full rounded-full bg-earth/60" />
           </div>
         </motion.div>
       </section>
@@ -346,7 +367,7 @@ export default function Home() {
       </section>
 
       {/* ============ INSPIRED BY / FEELS LIKE ============ */}
-      <section className="bg-forest py-24 md:py-32">
+      <section className="bg-stone py-24 md:py-32">
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -413,7 +434,7 @@ export default function Home() {
           <motion.div variants={fadeUp} className="mt-8 flex items-center justify-center gap-6">
             <Link
               href="/studio"
-              className="inline-flex items-center gap-2 bg-forest px-8 py-3.5 text-sm uppercase tracking-[0.15em] text-cream transition-all hover:bg-forest-light"
+              className="inline-flex items-center gap-2 bg-spring px-8 py-3.5 text-sm uppercase tracking-[0.15em] text-cream transition-all hover:bg-spring-light"
             >
               Find Your Scent
               <ArrowRight size={16} />

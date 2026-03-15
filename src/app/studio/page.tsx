@@ -51,7 +51,7 @@ export default function StudioPage() {
   return (
     <>
       {/* Hero */}
-      <section className="flex min-h-[60vh] items-center bg-forest pt-20">
+      <section className="flex min-h-[60vh] items-center bg-pebble pt-20">
         <motion.div
           initial="hidden"
           animate="visible"

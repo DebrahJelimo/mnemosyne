@@ -34,7 +34,7 @@ export default function Navbar() {
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
           ? "bg-cream/95 backdrop-blur-sm shadow-sm"
-          : "bg-transparent"
+          : "bg-black/40 backdrop-blur-md"
       }`}
     >
       <nav className="mx-auto max-w-7xl px-6 pt-6 pb-4 lg:px-12">
@@ -65,7 +65,7 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`text-sm uppercase tracking-[0.18em] transition-colors duration-300 ${
+                className={`text-sm font-medium uppercase tracking-[0.18em] transition-colors duration-300 ${
                   isActive
                     ? isOverDark
                       ? "text-cream font-medium underline decoration-cream/60 underline-offset-4"

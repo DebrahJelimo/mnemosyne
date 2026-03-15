@@ -16,7 +16,7 @@ export default function AboutPage() {
   return (
     <>
       {/* Hero */}
-      <section className="flex min-h-[70vh] items-center bg-forest pt-24">
+      <section className="flex min-h-[70vh] items-center bg-pebble pt-24">
         <motion.div
           initial="hidden"
           animate="visible"

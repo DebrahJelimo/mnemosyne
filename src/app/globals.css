@@ -1,19 +1,24 @@
 @import "tailwindcss";
 
 @theme {
-  /* --- Biophilic Color Palette --- */
-  --color-forest: #2C3E2D;
-  --color-forest-light: #3D5440;
-  --color-spring: #7BA7BC;
-  --color-spring-light: #A3C4D4;
-  --color-moss: #8A9A5B;
-  --color-stone: #A89888;
+  /* --- Vintage + Biophilic + Romantic Palette --- */
+  /* Deep: forest, earth, vintage sepia */
+  --color-forest: #3D4A3D;
+  --color-forest-light: #4F5E4F;
+  --color-earth: #3D3630;
+  --color-pebble: #6B5D52;
+  /* Nature: soft sage, water, moss */
+  --color-spring: #9BB5C4;
+  --color-spring-light: #B8CDD3;
+  --color-moss: #8B9E8B;
+  /* Vintage: warm stone, aged tones */
+  --color-stone: #A89B8C;
   --color-stone-light: #C4B8AC;
-  --color-pebble: #5C4F42;
-  --color-cream: #F5F2ED;
-  --color-mist: #E8EDE5;
-  --color-earth: #2A2420;
-  --color-weathered: #7A7168;
+  --color-weathered: #8B7E6E;
+  /* Romantic: cream, blush, mist */
+  --color-cream: #F7F3E8;
+  --color-mist: #EDE8E0;
+  --color-blush: #E8DED5;
 
   /* --- Fonts --- */
   --font-serif: var(--font-cormorant);

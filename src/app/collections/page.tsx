@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import Carousel from "@/components/Carousel";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -108,13 +109,23 @@ const products = [
 export default function CollectionsPage() {
   return (
     <>
-      {/* Hero */}
-      <section className="flex min-h-[60vh] items-center bg-forest pt-20">
+      {/* Hero with Carousel */}
+      <section className="relative bg-pebble pt-20">
+        {/* Carousel — replace with your chosen images */}
+        <Carousel
+          images={[
+            "/images/image-000.png",
+            "/images/image-002.png",
+            "/images/image-004.png",
+          ]}
+          alt="MNEMOSYNE scent inspiration"
+          interval={5000}
+        />
         <motion.div
           initial="hidden"
           animate="visible"
           variants={stagger}
-          className="mx-auto max-w-4xl px-6 py-24 text-center"
+          className="mx-auto max-w-4xl px-6 py-12 text-center"
         >
           <motion.p
             variants={fadeUp}
@@ -272,7 +283,7 @@ export default function CollectionsPage() {
       </section>
 
       {/* CTA */}
-      <section className="bg-forest py-24 md:py-32">
+      <section className="bg-stone py-24 md:py-32">
         <motion.div
           initial="hidden"
           whileInView="visible"
